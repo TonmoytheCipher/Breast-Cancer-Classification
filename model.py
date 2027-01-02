@@ -159,3 +159,9 @@ for k in range(5): #K - fold cross validation
     print("Fold ", k+1, accuracy_k)
 
 print("Mean: ",np.mean(scores), "Std: ", np.std(scores) )
+
+features = df.drop(columns=["diagnosis", "id"]).columns.to_numpy(dtype=str)
+np.savez("model.npz", w=w, b=b,mu=mu ,sigma = sigma, features = features)
+
+saved = np.load("model.npz")
+print(saved["w"].shape, saved["b"], saved["mu"].shape, saved["sigma"].shape, saved["features"][:3])
